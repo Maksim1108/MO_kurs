@@ -1,0 +1,97 @@
+﻿<Window x:Class="MO_kurs.WinUser"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        xmlns:local="clr-namespace:MO_kurs"
+        mc:Ignorable="d"
+        Title="Решение задачи оптимизации (Лянко Максим)" 
+        Height="Auto" SizeToContent="Height"
+        Width="1000" MinWidth="700"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" MinWidth="350"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="1*" MinWidth="300"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Header="Параметры задачи" Grid.Column="0" Margin="0,0,5,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="5">
+                    <Border BorderBrush="{StaticResource AppBorderBrush}" BorderThickness="1" Padding="10" Margin="0,0,0,16" MaxHeight="150">
+                        <Image Source="/целевая1.png" HorizontalAlignment="Left" Stretch="Uniform"/>
+                    </Border>
+
+                    <TextBlock Text="Общие ограничения задачи:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <Border BorderBrush="{StaticResource AppBorderBrush}" BorderThickness="1" Padding="10" Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <xctk:DoubleUpDown Grid.Row="0" Grid.Column="0" x:Name="T1minInput" Margin="0,5,5,5" Width="80" FormatString="F1" Increment="0.1"/>
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="≤ Температура T1, ℃ ≤" VerticalAlignment="Center"/>
+                            <xctk:DoubleUpDown Grid.Row="0" Grid.Column="2" x:Name="T1maxInput" Margin="5,5,0,5" Width="80" FormatString="F1" Increment="0.1"/>
+
+                            <xctk:DoubleUpDown Grid.Row="1" Grid.Column="0" x:Name="T2minInput" Margin="0,5,5,5" Width="80" FormatString="F1" Increment="0.1"/>
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="≤ Температура T2, ℃ ≤" VerticalAlignment="Center"/>
+                            <xctk:DoubleUpDown Grid.Row="1" Grid.Column="2" x:Name="T2maxInput" Margin="5,5,0,5" Width="80" FormatString="F1" Increment="0.1"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Text="T1 + T2, ℃ ≤" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,5,0"/>
+                            <xctk:DoubleUpDown Grid.Row="2" Grid.Column="2" x:Name="SumConstraintInput" Margin="5,5,0,5" Width="80" FormatString="F1" Increment="0.1"/>
+                        </Grid>
+                    </Border>
+
+                    <TextBlock Text="Метод решения:" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                    <ComboBox x:Name="comboBoxMethod" Margin="0,0,0,15" SelectionChanged="ComboBoxMethod_SelectionChanged"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,5">
+                        <TextBlock Text="Точность решения (ε):" VerticalAlignment="Center" Margin="0,0,5,0" x:Name="AccuracyTextBlock"/>
+                        <TextBox x:Name="textBox_Sol" Width="100" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+
+                    <Button x:Name="buttonSol"
+                        Content="Рассчитать"
+                        Style="{StaticResource AccentButton}"
+                        Height="35"
+                        Click="Button_Click"
+                        HorizontalAlignment="Center" Width="150" Margin="0,20,0,10"/>
+
+                    <Button x:Name="LogoutButton"
+                        Content="Сменить пользователя"
+                        Height="35"
+                        Click="LogoutButton_Click"
+                        HorizontalAlignment="Center" Width="180" Margin="0,10,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </GroupBox>
+
+        <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="{StaticResource AppBorderBrush}" Margin="5,0"/>
+
+        <GroupBox Header="Задание" Grid.Column="2" Margin="5,0,0,0">
+            <DockPanel>
+                <ComboBox x:Name="comboBoxTask"
+                          DockPanel.Dock="Top"
+                          Margin="0,0,0,10"
+                          SelectionChanged="comboBoxTask_SelectionChanged"/>
+
+                <TextBox x:Name="textBox_task"
+                         IsReadOnly="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         AcceptsReturn="True"
+                         MinHeight="200"/>
+            </DockPanel>
+        </GroupBox>
+    </Grid>
+</Window>
